@@ -40,3 +40,35 @@ firebase-debug.log
 
 # Node dependencies
 **/node_modules/
+
+# Local editor state and temporary snapshots
+.idea/
+**/*_backup_*/
+**/backup_*/
+**/*.bak
+**/*.bak-*
+**/*.bak.*
+/_*.py
+/_archive*/
+
+
+# Local backups, audit snapshots, and machine-specific signing config
+_audit/
+**/*_backup_*/
+**/backup_*/
+**/*.backup*
+**/*.bak
+**/*.bak-*
+**/*.bak.*
+mobile/android/local.properties
+**/key.properties
+**/*.jks
+**/*.keystore
+/_*.py
+/_archive*/
+
+
+# Local test and recovery logs
+/_flutter_*.txt
+/_release_build_log.txt
+

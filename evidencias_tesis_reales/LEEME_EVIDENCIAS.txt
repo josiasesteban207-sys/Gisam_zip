@@ -1,0 +1,16 @@
+﻿GISAM - EVIDENCIAS DE EJECUCION REAL
+
+Origen: proyecto local C:\Users\User\Documents\gisi\mobile
+Aplicacion: gisam.app
+Version declarada en pubspec.yaml: 0.2.0+1
+Framework utilizado en el equipo: Flutter 3.47.4 / Dart 3.13.3
+Dispositivo de prueba: emulador Android (emulator-5554)
+Metodo: compilacion APK debug desde el codigo fuente actual, instalacion con adb install -r, apertura de gisam.app y capturas directas con adb screencap.
+
+Capturas incluidas:
+01 Inicio de la aplicacion ejecutada
+02 Modulo Animales
+03 Modulo Actividades
+04 Perfil (datos personales ocultos para proteger la privacidad)
+
+Estas imagenes proceden de la ejecucion de la compilacion actual en el emulador, no de vistas previas ni de recursos de diseno. La compilacion y apertura se verificaron; estas capturas demuestran la visualizacion de los modulos, no certifican por si solas todas las funciones internas o servicios externos.

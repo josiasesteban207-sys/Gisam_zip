@@ -1,0 +1,9 @@
+﻿{
+    "ok":  true,
+    "gisam":  "0.2.3",
+    "llm_disponible":  true,
+    "llm":  {
+                "model":  "gemini-3.5-flash-lite"
+            },
+    "vision":  "ready"
+}

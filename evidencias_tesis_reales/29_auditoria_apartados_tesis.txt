@@ -1,0 +1,51 @@
+GISAM - AUDITORIA DE EVIDENCIAS PARA TESIS
+Fecha de verificacion: 15-12-2026
+Proyecto revisado: C:\Users\User\Documents\gisi
+
+1. DESPLIEGUE / COMPILACION
+ESTADO: COMPILACION RELEASE COMPROBADA; PUBLICACION PENDIENTE.
+Evidencia: _release_build_log.txt registra assembleRelease exitoso y APK app-release.apk de 38.5 MB.
+Alcance: demuestra que se genero el instalador Android de produccion. No demuestra publicacion en Play Store ni despliegue del backend en un servidor publico.
+
+2. PREPARACION DEL PROYECTO
+ESTADO: COMPROBADA EN EL REPOSITORIO.
+Evidencias: mobile/pubspec.yaml, backend/requirements.txt, README.md y estructura mobile/lib, backend, assets, supabase y tests.
+
+3. PRUEBAS DE FUNCIONALIDADES
+ESTADO: PRUEBAS AUTOMATIZADAS EJECUTADAS EN ESTA AUDITORIA.
+Backend: python -m pytest -q -> 60 passed, 1 warning, exit code 0.
+Flutter: flutter analyze -> No issues found, exit code 0.
+Flutter: flutter test -> All tests passed, 32 pruebas, exit code 0.
+Alcance: estas pruebas no sustituyen capturas manuales de cada flujo ni demuestran por si solas autenticacion y persistencia de extremo a extremo en cuentas reales.
+
+4. INTEGRACION DE SERVICIOS EXTERNOS
+ESTADO: INTEGRACIONES EN CODIGO; EVIDENCIA DE OPERACION PARCIAL.
+Firebase Authentication: configuracion e integracion de sesion en el codigo movil/backend.
+Supabase PostgreSQL: base de datos canonica documentada en README y servicios backend.
+Gemini: integracion en backend y evidencia de conversacion real ya existente en 24_chat_resultado.png.
+Alcance: falta adjuntar una prueba manual clara de inicio de sesion Firebase y lectura/escritura real en Supabase para afirmar el flujo completo.
+
+5. PREPARACION DE RECURSOS DE LA APLICACION
+ESTADO: COMPROBADA EN EL PROYECTO.
+Evidencias: mobile/assets, recursos de temas, imagenes, mascotas, icono, pubspec.yaml y modelo ONNX configurado en backend.
+
+6. PREPARACION PARA LA EJECUCION
+ESTADO: COMPROBADA EN EL LANZADOR.
+Evidencia: Corrido.bat inicia emulador, selecciona puerto libre, levanta FastAPI, espera /health, instala dependencias Flutter y conecta la app al backend.
+
+7. ACTUALIZACION DE LA INTERFAZ
+ESTADO: CAMBIO DE TEMA COMPROBADO EN CODIGO.
+Evidencia: mobile/lib/core/theme.dart contiene la paleta rosada actual y centraliza ThemeData. Adjuntar captura reciente de la app para mostrar el resultado visual final.
+
+8. INTEGRACION DE OPENCV
+ESTADO: SI, INTEGRADO.
+Evidencias: opencv-python en backend/requirements.txt; uso de cv2 en backend/api.py y backend/vision/__init__.py; detector Haar, conversion a escala de grises, deteccion de rostro y redimensionamiento para el modelo ONNX. La pantalla movil camera_session_page.dart captura imagenes y las envia al endpoint /vision/emotion.
+Alcance: la integracion en codigo esta confirmada; falta una captura de una prueba real de camara y resultado para demostrar la ejecucion visual de extremo a extremo.
+
+9. USO DE QR CONNECTION
+ESTADO: SI, INTEGRADO COMO MODULO DE AMISTADES QR.
+Evidencias: qr_flutter y mobile_scanner en pubspec.yaml; generacion y escaneo en mobile/lib/features/friends/friends_page.dart; endpoints /friends/invite y /friends/invite/accept en backend/api.py; tokens firmados y temporales en backend/services/qr_invites.py. Pruebas especificas en backend/tests/test_qr_invites.py y test_api_endpoints.py.
+Alcance: integracion en codigo y pruebas automatizadas confirmadas. Falta una captura de dos cuentas/dispositivos completando el escaneo y la conexion real.
+
+RECOMENDACION DE ENTREGA
+Conservar OpenCV y QR Connection en la tesis. No describir la compilacion APK como publicacion en tienda. Para cerrar el paquete de evidencias, obtener capturas actuales de: compilacion release, ejecucion del lanzador, prueba de Gemini, autenticacion Firebase, lectura/escritura Supabase, sesion de camara OpenCV con resultado, y flujo QR completo. Mantener separadas las capturas de interfaz, los registros de pruebas y las evidencias de servicios externos.

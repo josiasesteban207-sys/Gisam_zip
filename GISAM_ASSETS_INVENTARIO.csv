@@ -1,0 +1,40 @@
+Ruta,Formato,Ancho,Alto,CanalAlfa,Categoria,Funcion
+assets/app_icon.png,PNG,1254,1254,no,estatica,icono de aplicacion
+assets/themes/84942ba1-cfce-43b6-a48f-0bd3d815dda2.jpg,JPG,461,393,no,estatica,ilustracion tematica nombre no descriptivo
+assets/themes/9c09657b-c903-43fd-80b9-d90cc00a832e.jpg,JPG,1254,1254,no,estatica,imagen tematica nombre no descriptivo
+assets/themes/ajustes/Ajustes.jpg,JPG,736,736,no,estatica,ajustes
+assets/themes/comunidad/Amigos.jpg,JPG,1080,1080,no,estatica,amigos comunidad
+assets/themes/ia/Chat-bot.jpg,JPG,1200,1200,no,estatica,chatbot
+assets/themes/inicio/Arbol.jpg,JPG,1230,1279,no,estatica,ilustracion de arbol
+assets/themes/inicio/Arbol.png,PNG,209,217,si,estatica,arbol de inicio
+assets/themes/inicio/Inicio.png,PNG,328,283,no,estatica,ilustracion de inicio
+assets/themes/inicio/Logo-inicia.png,PNG,218,218,si,estatica,logo GISAM
+assets/themes/Menu.jpg,JPG,214,201,no,estatica,menu
+assets/themes/musica/Spotify.jpg,JPG,736,736,no,estatica,musica Spotify
+assets/themes/perfil/Perfil.jpg,JPG,205,218,no,estatica,perfil
+assets/themes/pets/fondos_paisaje/paisaje-1.png,PNG,704,1521,no,estatica,fondo vertical del parque
+assets/themes/pets/mascotas/Gato/baño/theme 1.png,PNG,76,76,si,secuencia,cat bath frame 1
+assets/themes/pets/mascotas/Gato/baño/theme 2.png,PNG,74,76,si,secuencia,cat bath frame 2
+assets/themes/pets/mascotas/Gato/baño/theme 3 .png,PNG,69,76,si,secuencia,cat bath frame 3
+assets/themes/pets/mascotas/Gato/baño/theme 4.png,PNG,70,76,si,secuencia,cat bath frame 4
+assets/themes/pets/mascotas/Gato/Caminata/theme 1.png,PNG,80,85,si,secuencia,cat walk frame 1
+assets/themes/pets/mascotas/Gato/Caminata/theme 2.png,PNG,76,82,si,secuencia,cat walk frame 2
+assets/themes/pets/mascotas/Gato/Caminata/theme 3.png,PNG,74,83,si,secuencia,cat walk frame 3
+assets/themes/pets/mascotas/Gato/comer/theme 1.png,PNG,81,83,si,secuencia,cat eat frame 1
+assets/themes/pets/mascotas/Gato/comer/theme 2.png,PNG,77,83,si,secuencia,cat eat frame 2
+assets/themes/pets/mascotas/Gato/comer/theme 3.png,PNG,72,83,si,secuencia,cat eat frame 3
+assets/themes/pets/mascotas/Gato/comer/theme 4.png,PNG,66,83,si,secuencia,cat eat frame 4
+assets/themes/pets/mascotas/Gato/idle/theme 1.png,PNG,79,89,si,secuencia,cat idle frame 1
+assets/themes/pets/mascotas/Gato/idle/theme 2.png,PNG,77,89,si,secuencia,cat idle frame 2
+assets/themes/pets/mascotas/Gato/idle/theme 3.png,PNG,71,87,si,secuencia,cat idle frame 3
+assets/themes/pets/mascotas/Gato/idle/theme 4.png,PNG,68,85,si,secuencia,cat idle frame 4
+assets/themes/pets/Pets.png,PNG,376,335,no,estatica,icono de seccion mascotas
+assets/themes/theme 1.jpg,JPG,434,587,no,estatica,fondo tema 1
+assets/themes/theme 2.jpg,JPG,424,583,no,estatica,fondo tema 2
+assets/themes/theme 3.jpg,JPG,436,582,no,estatica,fondo tema 3
+assets/themes/theme 4.jpg,JPG,420,591,no,estatica,fondo tema 4
+assets/themes/theme 5.jpg,JPG,428,594,no,estatica,fondo tema 5
+assets/themes/theme 6.jpg,JPG,441,584,no,estatica,fondo tema 6
+assets/themes/Theme 7.jpg,JPG,740,1600,no,estatica,fondo tema 7
+assets/themes/Theme 8.jpg,JPG,740,1600,no,estatica,fondo tema 8
+assets/themes/tienda/tienda.png,PNG,355,281,no,estatica,tienda

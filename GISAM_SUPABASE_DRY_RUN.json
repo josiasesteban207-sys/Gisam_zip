@@ -1,0 +1,29 @@
+{
+  "source": "backend/data/gisam_state.db",
+  "mode": "read_only_dry_run",
+  "source_counts": {
+    "accounts": 2,
+    "friendships": 0,
+    "google_identities": 0,
+    "missions": 8,
+    "profiles": 2,
+    "tree_state": 2
+  },
+  "integrity_checks": {
+    "profiles_without_account": 0,
+    "accounts_without_profile": 0,
+    "tree_without_account": 0,
+    "missions_without_account": 0,
+    "friendships_with_missing_account": 0,
+    "google_identities_without_account": 0,
+    "duplicate_normalized_email_groups": 0
+  },
+  "source_rows_would_be_migrated": 14,
+  "legacy_accounts_requiring_supabase_auth_signup": 2,
+  "passwords_or_hashes_read_or_migrated": false,
+  "sqlite_mutations": 0,
+  "device_preferences_included": false,
+  "supabase_target_checked_or_written": false,
+  "id_uuid_map_created": false,
+  "idempotence": "upsert by stable legacy key after verified Auth signup; not run in dry-run"
+}

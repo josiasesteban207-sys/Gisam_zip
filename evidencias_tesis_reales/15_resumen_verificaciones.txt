@@ -1,0 +1,36 @@
+﻿GISAM - RESUMEN DE EVIDENCIAS Y VERIFICACIONES
+Fecha de recopilacion: 15-12-2026
+Equipo de ejecucion: DESKTOP-MKH645E
+Proyecto inspeccionado: C:\Users\User\Documents\gisi
+
+APLICACION MOVIL
+- Proyecto Flutter: mobile
+- Version declarada en pubspec.yaml: 0.2.0+1
+- Flutter: 3.47.4 stable
+- Dart: 3.13.3
+- Emulador Android detectado: emulator-5554
+- APK debug compilado e instalado en el emulador; GISAM se abrio correctamente.
+- Capturas 01 a 06 tomadas desde el emulador con adb screencap durante la ejecucion.
+- flutter pub get: completado correctamente.
+- flutter analyze: No issues found.
+- flutter test: All tests passed; 32 pruebas observadas.
+
+BACKEND
+- Python: 3.12.10
+- FastAPI instalado: 0.141.1
+- pytest instalado: 9.1.1
+- Pruebas backend: 60 passed, 1 warning, 23.54s.
+- Servidor FastAPI iniciado localmente para la prueba y detenido al terminar.
+- GET /health: ok=true; version API 0.2.3; llm_disponible=true; modelo gemini-3.5-flash-lite; vision=ready.
+- La respuesta /health confirma que la API detecta configuracion de Gemini y que el modulo de vision se declara listo. No equivale a una conversacion real con Gemini ni a una prueba de guardado en la nube.
+
+ALCANCE Y LIMITACIONES
+- Las capturas muestran la aplicacion actual en ejecucion, no mockups.
+- Los tests Flutter y backend son pruebas automatizadas ejecutadas en el equipo.
+- No se envio una consulta real a Gemini para evitar consumir API y no crear datos de prueba en una cuenta.
+- No se creo una cuenta nueva ni se alteraron datos de usuarios.
+- No se certifico una escritura/lectura real de Firestore.
+- El codigo inspeccionado contiene Firebase Auth en dependencias y referencias a Supabase en el backend. La tesis menciona Firestore; esa afirmacion debe corregirse o verificarse antes de entregar.
+- La presencia de dependencias o archivos de configuracion por si sola no demuestra que un servicio externo este conectado.
+
+Archivos de evidencia: logs de dependencias, analisis, pruebas Flutter, pruebas backend, estado de salud y rutas de API; capturas PNG numeradas 01 a 06.

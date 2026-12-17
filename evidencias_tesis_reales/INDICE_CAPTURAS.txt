@@ -1,0 +1,17 @@
+﻿GISAM - EVIDENCIAS VISUALES REALES
+Capturas obtenidas desde el emulador Android ejecutando GISAM.
+
+- 01_inicio_ejecucion.png
+- 02_animales_ejecucion.png
+- 03_actividades_ejecucion.png
+- 04_perfil_ejecucion.png
+- 05_asistente_ejecucion.png
+- 06_actividad_detalle_ejecucion.png
+- 16_animales_pantalla.png
+- 17_actividades_pantalla.png
+- 18_perfil_pantalla.png
+- 19_perfil_opciones.png
+- 20_asistente_chat.png
+- 21_inicio_pantalla.png
+
+Nota: las capturas muestran pantallas reales de la aplicación. Las pruebas automatizadas y los registros técnicos se adjuntan por separado.

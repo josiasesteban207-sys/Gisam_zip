@@ -1,0 +1,15 @@
+﻿C:\Users\User\Documents\gisi\mobile\lib\core\services\diary_vault_service.dart
+C:\Users\User\Documents\gisi\mobile\lib\core\services\gisam_account_service.dart
+C:\Users\User\Documents\gisi\mobile\lib\core\services\gisam_economy.dart
+C:\Users\User\Documents\gisi\backend\services\api_progress.py
+C:\Users\User\Documents\gisi\backend\services\diary_store.py
+C:\Users\User\Documents\gisi\backend\services\supabase_gisam_store.py
+C:\Users\User\Documents\gisi\backend\tests\test_account_auth.py
+C:\Users\User\Documents\gisi\backend\tests\test_api_endpoints.py
+C:\Users\User\Documents\gisi\backend\tests\test_migration_dry_run.py
+C:\Users\User\Documents\gisi\backend\tests\test_supabase_friendships.py
+C:\Users\User\Documents\gisi\backend\account_auth.py
+C:\Users\User\Documents\gisi\backend\api.py
+C:\Users\User\Documents\gisi\backend\chat_history_store.py
+C:\Users\User\Documents\gisi\backend\config.py
+C:\Users\User\Documents\gisi\backend\memoria.py

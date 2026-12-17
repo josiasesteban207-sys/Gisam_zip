@@ -1,0 +1,27 @@
+00:00 +0: loading C:/Users/User/Documents/gisi/mobile/test/core/gisam_controller_test.dart
+00:00 +0: C:/Users/User/Documents/gisi/mobile/test/core/gisam_controller_test.dart: chat response remains available when profile sync fails
+00:00 +1: C:/Users/User/Documents/gisi/mobile/test/core/gisam_controller_test.dart: an in-flight chat credits the account that sent it after account switch
+00:00 +2: C:/Users/User/Documents/gisi/mobile/test/core/services/gisam_economy_test.dart: garden includes two original vector companions with care actions
+00:00 +3: C:/Users/User/Documents/gisi/mobile/test/core/gisam_pet_sprite_test.dart: Nube and Pipo render as original vector companions
+00:00 +4: C:/Users/User/Documents/gisi/mobile/test/core/gisam_pet_sprite_test.dart: Nube and Pipo render as original vector companions
+00:00 +5: C:/Users/User/Documents/gisi/mobile/test/core/gisam_pet_sprite_test.dart: Nube and Pipo render as original vector companions
+00:00 +6: C:/Users/User/Documents/gisi/mobile/test/core/gisam_pet_sprite_test.dart: Nube and Pipo render as original vector companions
+00:00 +7: C:/Users/User/Documents/gisi/mobile/test/core/gisam_pet_sprite_test.dart: Nube and Pipo render as original vector companions
+00:00 +8: C:/Users/User/Documents/gisi/mobile/test/core/gisam_pet_sprite_test.dart: Nube and Pipo render as original vector companions
+00:00 +9: C:/Users/User/Documents/gisi/mobile/test/core/gisam_pet_sprite_test.dart: Nube and Pipo render as original vector companions
+00:01 +10: C:/Users/User/Documents/gisi/mobile/test/core/gisam_pet_sprite_test.dart: Nube and Pipo render as original vector companions
+00:04 +11: C:/Users/User/Documents/gisi/mobile/test/core/gisam_pet_sprite_test.dart: Nube and Pipo render as original vector companions
+00:07 +12: C:/Users/User/Documents/gisi/mobile/test/features/community_page_test.dart: El muro local separa las publicaciones por cuenta
+00:08 +13: C:/Users/User/Documents/gisi/mobile/test/features/community_page_test.dart: El muro local separa las publicaciones por cuenta
+00:11 +14: C:/Users/User/Documents/gisi/mobile/test/features/community_page_test.dart: El muro local separa las publicaciones por cuenta
+00:11 +15: C:/Users/User/Documents/gisi/mobile/test/features/community_page_test.dart: El muro local separa las publicaciones por cuenta
+00:11 +16: C:/Users/User/Documents/gisi/mobile/test/features/community_page_test.dart: El muro local separa las publicaciones por cuenta
+00:12 +17: C:/Users/User/Documents/gisi/mobile/test/features/community_page_test.dart: El muro local separa las publicaciones por cuenta
+00:12 +18: C:/Users/User/Documents/gisi/mobile/test/features/community_page_test.dart: El muro local separa las publicaciones por cuenta
+00:13 +19: C:/Users/User/Documents/gisi/mobile/test/features/community_page_test.dart: El muro local separa las publicaciones por cuenta
+00:13 +20: C:/Users/User/Documents/gisi/mobile/test/features/community_page_test.dart: El muro local separa las publicaciones por cuenta
+00:14 +21: C:/Users/User/Documents/gisi/mobile/test/features/community_page_test.dart: El muro local separa las publicaciones por cuenta
+00:14 +22: C:/Users/User/Documents/gisi/mobile/test/widget_test.dart: GISAM IA guía a iniciar sesión antes de abrir el chat
+00:14 +23: C:/Users/User/Documents/gisi/mobile/test/features/community_page_test.dart: Una publicación nueva se guarda bajo la cuenta activa
+00:15 +24: C:/Users/User/Documents/gisi/mobile/test/features/community_page_test.dart: Una publicación nueva se guarda bajo la cuenta activa
+00:16 +25: All tests passed!

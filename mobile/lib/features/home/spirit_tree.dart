@@ -120,7 +120,7 @@ class _SpiritTreeState extends State<SpiritTree>
     showDialog<void>(
       context: context,
       builder: (context) => AlertDialog(
-        icon: const Icon(Icons.favorite, color: Color(0xFFD9799D)),
+        icon: const Icon(Icons.favorite, color: Color(0xFFB98F9C)),
         title: const Text('Un mensaje para ti'),
         content: Text(_encouragements[_encouragementIndex]),
         actions: [
@@ -233,10 +233,10 @@ class _GardenBackgroundPainter extends CustomPainter {
           ..shader = const LinearGradient(
               begin: Alignment.topCenter,
               end: Alignment.bottomCenter,
-              colors: [Color(0xFF55C7F2), Color(0xFFB8ECF8), Color(0xFFFFF2B1)],
+              colors: [Color(0xFFC8D5D0), Color(0xFFE1E8DF), Color(0xFFF1EDE3)],
               stops: [0, .52, 1]).createShader(rect));
     final cloud = Paint()
-      ..color = const Color(0xFFFFFEF7).withValues(alpha: .9);
+      ..color = const Color(0xFFFFFDF8).withValues(alpha: .58);
     void drawCloud(double x, double y, double s) {
       canvas.drawOval(
           Rect.fromCenter(
@@ -256,13 +256,13 @@ class _GardenBackgroundPainter extends CustomPainter {
     drawCloud(w * .83, h * .19, .76);
     final far = Path()
       ..moveTo(0, h * .57)
-      ..quadraticBezierTo(w * .2, h * .40, w * .38, h * .55)
-      ..quadraticBezierTo(w * .62, h * .37, w * .78, h * .53)
-      ..quadraticBezierTo(w * .9, h * .44, w, h * .52)
+      ..quadraticBezierTo(w * .2, h * .43, w * .38, h * .56)
+      ..quadraticBezierTo(w * .62, h * .42, w * .78, h * .55)
+      ..quadraticBezierTo(w * .9, h * .47, w, h * .54)
       ..lineTo(w, h * .76)
       ..lineTo(0, h * .76)
       ..close();
-    canvas.drawPath(far, Paint()..color = const Color(0xFF8BA88E));
+    canvas.drawPath(far, Paint()..color = const Color(0xFFB8C4B4));
     final near = Path()
       ..moveTo(0, h * .65)
       ..quadraticBezierTo(w * .22, h * .49, w * .47, h * .66)
@@ -270,16 +270,16 @@ class _GardenBackgroundPainter extends CustomPainter {
       ..lineTo(w, h)
       ..lineTo(0, h)
       ..close();
-    canvas.drawPath(near, Paint()..color = const Color(0xFFC8DCC8));
+    canvas.drawPath(near, Paint()..color = const Color(0xFFD8E0D4));
     final lawn = Path()
       ..moveTo(0, h * .75)
       ..quadraticBezierTo(w * .45, h * .66, w, h * .76)
       ..lineTo(w, h)
       ..lineTo(0, h)
       ..close();
-    canvas.drawPath(lawn, Paint()..color = const Color(0xFFE7EFE3));
+    canvas.drawPath(lawn, Paint()..color = const Color(0xFFE9E8DE));
     final grass = Paint()
-      ..color = const Color(0xFF668C6C)
+      ..color = const Color(0xFFA4AE9A)
       ..strokeWidth = 2
       ..strokeCap = StrokeCap.round;
     for (var i = 0; i < 22; i++) {
@@ -288,7 +288,7 @@ class _GardenBackgroundPainter extends CustomPainter {
       canvas.drawLine(Offset(x, y), Offset(x - 4, y - 9), grass);
       canvas.drawLine(Offset(x, y), Offset(x + 5, y - 7), grass);
     }
-    final petal = Paint()..color = const Color(0xFFF3AFC7);
+    final petal = Paint()..color = const Color(0xFFDABCC0);
     for (final p in [
       Offset(w * .05, h * .88),
       Offset(w * .94, h * .86),
@@ -299,7 +299,7 @@ class _GardenBackgroundPainter extends CustomPainter {
         final a = math.pi * 2 * i / 5;
         canvas.drawCircle(p + Offset(math.cos(a), math.sin(a)) * 5, 4, petal);
       }
-      canvas.drawCircle(p, 2.2, Paint()..color = const Color(0xFFFFE6A8));
+      canvas.drawCircle(p, 2.2, Paint()..color = const Color(0xFFE8D9B7));
     }
   }
 
@@ -325,8 +325,8 @@ class _TreeStagePainter extends CustomPainter {
         Paint()..color = const Color(0xFFD8BEA5));
     final glow = Paint()
       ..shader = RadialGradient(colors: [
-        const Color(0xFFFFDCE7).withValues(alpha: .48),
-        const Color(0xFFFFDCE7).withValues(alpha: 0)
+        const Color(0xFFE7D8D5).withValues(alpha: .28),
+        const Color(0xFFE7D8D5).withValues(alpha: 0)
       ]).createShader(
           Rect.fromCircle(center: Offset(cx, size.height * .43), radius: 94));
     canvas.drawCircle(Offset(cx, size.height * .43), 94, glow);
@@ -335,7 +335,7 @@ class _TreeStagePainter extends CustomPainter {
       canvas.drawOval(
           Rect.fromCenter(
               center: Offset(cx, groundY - 1), width: 58, height: 24),
-          Paint()..color = const Color(0xFF897D75));
+          Paint()..color = const Color(0xFF988B7D));
       canvas.save();
       canvas.translate(cx, groundY - 15);
       canvas.rotate(-.24);
@@ -355,12 +355,12 @@ class _TreeStagePainter extends CustomPainter {
       canvas.translate(cx, groundY);
       canvas.scale(scale);
       final stem = Paint()
-        ..color = const Color(0xFF8C684C)
+        ..color = const Color(0xFF927D69)
         ..strokeWidth = 5
         ..strokeCap = StrokeCap.round;
       canvas.drawLine(Offset.zero, const Offset(0, -72), stem);
-      final dark = Paint()..color = const Color(0xFFD9799D);
-      final light = Paint()..color = const Color(0xFFC8DCC8);
+      final dark = Paint()..color = const Color(0xFFB98F9C);
+      final light = Paint()..color = const Color(0xFFD3DDD0);
       canvas.save();
       canvas.translate(0, -54);
       canvas.rotate(-.62);
@@ -384,31 +384,46 @@ class _TreeStagePainter extends CustomPainter {
     canvas.scale(scale);
     final mature = stage == 3;
     final trunk = Paint()
-      ..color = const Color(0xFF8C684C)
+      ..color = const Color(0xFF927D69)
       ..strokeWidth = mature ? 11 : 8
       ..strokeCap = StrokeCap.round
       ..style = PaintingStyle.stroke;
+    // Tronco con curva en S y cambios de dirección: silueta clásica de bonsái.
     final path = Path()
       ..moveTo(0, 0)
-      ..cubicTo(-2, -34, 8, -55, 0, -91)
-      ..cubicTo(-2, -105, -15, -111, -31, -124)
-      ..moveTo(1, -73)
-      ..cubicTo(15, -88, 26, -103, 34, -119)
-      ..moveTo(-1, -92)
-      ..cubicTo(-13, -102, -20, -110, -23, -119);
+      ..cubicTo(-9, -22, 9, -39, 3, -59)
+      ..cubicTo(-3, -77, -19, -82, -17, -99)
+      ..cubicTo(-15, -115, 2, -119, 12, -132)
+      ..cubicTo(17, -139, 16, -145, 13, -151)
+      ..moveTo(2, -57)
+      ..cubicTo(15, -66, 27, -68, 38, -81)
+      ..cubicTo(44, -88, 46, -96, 44, -103)
+      ..moveTo(-14, -94)
+      ..cubicTo(-28, -99, -37, -109, -43, -119)
+      ..moveTo(-3, -119)
+      ..cubicTo(-7, -130, -19, -135, -29, -139);
     canvas.drawPath(path, trunk);
     final branch = Paint()
-      ..color = const Color(0xFF9A7658)
-      ..strokeWidth = mature ? 5 : 4
-      ..strokeCap = StrokeCap.round;
-    canvas.drawLine(const Offset(-13, -105), const Offset(-49, -121), branch);
-    canvas.drawLine(const Offset(19, -100), const Offset(53, -119), branch);
+      ..color = const Color(0xFFA18A73)
+      ..strokeWidth = mature ? 4.8 : 3.8
+      ..strokeCap = StrokeCap.round
+      ..style = PaintingStyle.stroke;
+    final fineBranches = Path()
+      ..moveTo(38, -81)
+      ..cubicTo(48, -91, 57, -99, 58, -111)
+      ..moveTo(-42, -118)
+      ..cubicTo(-52, -122, -57, -129, -59, -137)
+      ..moveTo(11, -132)
+      ..cubicTo(23, -139, 31, -144, 34, -153)
+      ..moveTo(-28, -139)
+      ..cubicTo(-36, -146, -39, -151, -38, -158);
+    canvas.drawPath(fineBranches, branch);
 
     final greenDark = Paint()..color = const Color(0xFF315C46);
-    final green = Paint()..color = const Color(0xFF668C6C);
-    final greenLight = Paint()..color = const Color(0xFFC8DCC8);
-    final pink = Paint()..color = const Color(0xFFE9A9B7);
-    final pinkLight = Paint()..color = const Color(0xFFF4C6D1);
+    final green = Paint()..color = const Color(0xFF91A18A);
+    final greenLight = Paint()..color = const Color(0xFFD3DDD0);
+    final pink = Paint()..color = const Color(0xFFD2AEB3);
+    final pinkLight = Paint()..color = const Color(0xFFE2C9C9);
     final clusters = <(double, double, double, double, Paint)>[
       (-49, -123, 37, 30, green),
       (-25, -139, 42, 37, stage >= 2 ? pinkLight : greenLight),
@@ -459,7 +474,7 @@ class _TreeStagePainter extends CustomPainter {
     }
     canvas.drawOval(
         Rect.fromCenter(center: const Offset(0, 1), width: 69, height: 13),
-        Paint()..color = const Color(0xFFEFA0BD).withValues(alpha: .85));
+        Paint()..color = const Color(0xFFD9B8B7).withValues(alpha: .9));
     if (stage >= 2) {
       final pot = Path()
         ..moveTo(-48, 8)
@@ -469,8 +484,8 @@ class _TreeStagePainter extends CustomPainter {
         ..close();
       canvas.drawOval(
           Rect.fromCenter(center: const Offset(0, 47), width: 100, height: 12),
-          Paint()..color = const Color(0xFFB96E8D));
-      canvas.drawPath(pot, Paint()..color = const Color(0xFFEC8FB2));
+          Paint()..color = const Color(0xFFB18F8D));
+      canvas.drawPath(pot, Paint()..color = const Color(0xFFD2AEB3));
       canvas.drawOval(
         Rect.fromCenter(center: const Offset(-23, 23), width: 15, height: 25),
         Paint()..color = Colors.white.withValues(alpha: .20),
@@ -478,12 +493,12 @@ class _TreeStagePainter extends CustomPainter {
       canvas.drawPath(
           pot.shift(const Offset(0, -2)),
           Paint()
-            ..color = const Color(0xFFFFB8CE)
+            ..color = const Color(0xFFE0C5C5)
             ..style = PaintingStyle.stroke
             ..strokeWidth = 2);
       canvas.drawOval(
           Rect.fromCenter(center: const Offset(0, 9), width: 100, height: 15),
-          Paint()..color = const Color(0xFFB96E8D));
+          Paint()..color = const Color(0xFFB18F8D));
       canvas.drawOval(
           Rect.fromCenter(center: const Offset(0, 7), width: 91, height: 10),
           Paint()..color = const Color(0xFF315C46));
@@ -545,9 +560,9 @@ class _TreeStagePainter extends CustomPainter {
       canvas.restore();
     }
     canvas.drawCircle(
-        center, radius * .34, Paint()..color = const Color(0xFFFFD77F));
+        center, radius * .34, Paint()..color = const Color(0xFFE7D4A8));
     canvas.drawCircle(
-        center, radius * .16, Paint()..color = const Color(0xFFFFF4D2));
+        center, radius * .16, Paint()..color = const Color(0xFFF5EBD4));
   }
 
   void _sparkle(Canvas canvas, Offset center, double size) {
@@ -558,7 +573,7 @@ class _TreeStagePainter extends CustomPainter {
       ..quadraticBezierTo(
           center.dx - size, center.dy, center.dx, center.dy - 5 * size);
     canvas.drawPath(
-        path, Paint()..color = const Color(0xFFE4B66F).withValues(alpha: .8));
+        path, Paint()..color = const Color(0xFFD8C49F).withValues(alpha: .58));
     canvas.drawCircle(center, 1.2 * size, Paint()..color = Colors.white);
   }
 
@@ -572,11 +587,11 @@ class _FallingPetalsPainter extends CustomPainter {
   final Animation<double> animation;
   static const _petals = [
     (0.22, 0.03, Color(0xFFF3AFC4)),
-    (0.43, 0.19, Color(0xFFFFE4E8)),
-    (0.72, 0.36, Color(0xFFE58BAE)),
-    (0.32, 0.55, Color(0xFFFFD1E0)),
+    (0.43, 0.19, Color(0xFFE9DADA)),
+    (0.72, 0.36, Color(0xFFC9A5AE)),
+    (0.32, 0.55, Color(0xFFE6D0D0)),
     (0.81, 0.73, Color(0xFFF3AFC4)),
-    (0.57, 0.91, Color(0xFFFFE4E8)),
+    (0.57, 0.91, Color(0xFFE9DADA)),
   ];
   @override
   void paint(Canvas canvas, Size size) {

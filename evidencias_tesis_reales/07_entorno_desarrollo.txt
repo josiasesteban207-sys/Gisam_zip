@@ -1,0 +1,20 @@
+﻿GISAM - DIAGNOSTICO DE ENTORNO
+Fecha: 
+2026-12-15 20:46:02
+Equipo: 
+DESKTOP-MKH645E
+Windows: 
+Microsoft Windows 11 Pro
+Flutter: 
+Flutter 3.47.4 ÔÇó channel stable ÔÇó https://github.com/flutter/flutter.git
+Dart: 
+Dart SDK version: 3.13.3 (stable) (Tue Sep 1 01:07:17 2026 -0700) on "windows_x64"
+Python: 
+Python 3.12.10
+ADB: 
+Android Debug Bridge version 1.0.41
+Emuladores: 
+List of devices attached
+emulator-5554	device
+
+

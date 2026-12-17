@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "167089632630",
+    "project_id": "gisam-387a9",
+    "storage_bucket": "gisam-387a9.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:167089632630:android:9c4dd1e90105920842b657",
+        "android_client_info": {
+          "package_name": "gisam.app"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "167089632630-u6a45evgpjvnjcr04hocfl2abjg3hs2v.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "gisam.app",
+            "certificate_hash": "239dcebed65f99f180aa8b11a8e86052a2739e50"
+          }
+        },
+        {
+          "client_id": "167089632630-f77a198b4fthbul1sh3lo1a5t3kd3stj.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCjLAPwWgGGx_BdtOXVBOoeAlkKwrY4aig"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "167089632630-f77a198b4fthbul1sh3lo1a5t3kd3stj.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
