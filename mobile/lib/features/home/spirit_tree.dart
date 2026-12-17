@@ -76,10 +76,36 @@ class _SpiritTreeState extends State<SpiritTree>
     'Date tiempo. Las cosas bonitas también florecen poco a poco.',
     'Confía en ti: ya has superado mucho para llegar hasta aquí.',
   ];
-  late final AnimationController _petalAnimation =
-      AnimationController(vsync: this, duration: const Duration(seconds: 10))
-        ..repeat();
+  late final AnimationController _petalAnimation = AnimationController(
+    vsync: this,
+    duration: const Duration(seconds: 10),
+  );
+  bool _reduceMotion = false;
   int _encouragementIndex = -1;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _reduceMotion = MediaQuery.of(context).disableAnimations;
+    _syncPetalAnimation();
+  }
+
+  @override
+  void didUpdateWidget(covariant SpiritTree oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    _syncPetalAnimation();
+  }
+
+  void _syncPetalAnimation() {
+    final shouldAnimate = widget.stageIndex >= 2 &&
+        !_reduceMotion &&
+        TickerMode.valuesOf(context).enabled;
+    if (shouldAnimate && !_petalAnimation.isAnimating) {
+      _petalAnimation.repeat();
+    } else if (!shouldAnimate && _petalAnimation.isAnimating) {
+      _petalAnimation.stop();
+    }
+  }
 
   @override
   void dispose() {
@@ -125,14 +151,39 @@ class _SpiritTreeState extends State<SpiritTree>
               onTap: _showEncouragement,
               child: Stack(fit: StackFit.expand, children: [
                 const CustomPaint(painter: _GardenBackgroundPainter()),
-                TweenAnimationBuilder<double>(
-                  key: ValueKey(stage),
-                  tween: Tween(begin: 0, end: 1),
-                  duration: const Duration(milliseconds: 1100),
-                  curve: Curves.easeOutBack,
-                  builder: (context, growth, _) => CustomPaint(
-                      painter: _TreeStagePainter(stage: stage, growth: growth),
-                      child: const SizedBox.expand()),
+                AnimatedSwitcher(
+                  duration: _reduceMotion
+                      ? Duration.zero
+                      : const Duration(milliseconds: 680),
+                  switchInCurve: Curves.easeOutCubic,
+                  switchOutCurve: Curves.easeInCubic,
+                  transitionBuilder: (child, animation) => FadeTransition(
+                    opacity: animation,
+                    child: ScaleTransition(
+                      scale: Tween<double>(begin: .96, end: 1).animate(
+                        CurvedAnimation(
+                          parent: animation,
+                          curve: Curves.easeOutCubic,
+                        ),
+                      ),
+                      child: child,
+                    ),
+                  ),
+                  child: TweenAnimationBuilder<double>(
+                    key: ValueKey(stage),
+                    tween: Tween(begin: .94, end: 1),
+                    duration: _reduceMotion
+                        ? Duration.zero
+                        : const Duration(milliseconds: 920),
+                    curve: Curves.easeOutCubic,
+                    builder: (context, growth, _) => CustomPaint(
+                      painter: _TreeStagePainter(
+                        stage: stage,
+                        growth: growth,
+                      ),
+                      child: const SizedBox.expand(),
+                    ),
+                  ),
                 ),
                 if (stage >= 2)
                   IgnorePointer(

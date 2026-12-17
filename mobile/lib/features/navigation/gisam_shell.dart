@@ -95,6 +95,10 @@ class _GisamShellState extends State<GisamShell> {
       return const Scaffold(body: Center(child: CircularProgressIndicator()));
     }
     final colors = Theme.of(context).colorScheme;
+    final reduceMotion = MediaQuery.of(context).disableAnimations;
+    final pageWidgets = pages;
+    final pageTransitionDuration =
+        reduceMotion ? Duration.zero : const Duration(milliseconds: 240);
     return GisamBackground(
       assetPath: widget.backgroundAsset,
       child: Scaffold(
@@ -322,16 +326,41 @@ class _GisamShellState extends State<GisamShell> {
                       style: TextStyle(color: colors.error, fontSize: 11))),
           ])),
         ),
-        body: IndexedStack(index: index, children: pages),
-        floatingActionButton: index == 1 ? null : FloatingActionButton(
-          heroTag: 'gisam_assistant_fab',
-          elevation: 4,
-          backgroundColor: GisamTheme.forest,
-          foregroundColor: Colors.white,
-          tooltip: 'Hablar con GISAM',
-          onPressed: _openChat,
-          child: const Icon(Icons.auto_awesome_rounded),
+        body: IndexedStack(
+          index: index,
+          children: [
+            for (var pageIndex = 0; pageIndex < pageWidgets.length; pageIndex++)
+              AnimatedSlide(
+                offset:
+                    index == pageIndex ? Offset.zero : const Offset(0, .012),
+                duration: pageTransitionDuration,
+                curve: Curves.easeOutCubic,
+                child: AnimatedOpacity(
+                  opacity: index == pageIndex ? 1 : 0,
+                  duration: pageTransitionDuration,
+                  curve: Curves.easeOutCubic,
+                  child: IgnorePointer(
+                    ignoring: index != pageIndex,
+                    child: ExcludeSemantics(
+                      excluding: index != pageIndex,
+                      child: pageWidgets[pageIndex],
+                    ),
+                  ),
+                ),
+              ),
+          ],
         ),
+        floatingActionButton: index == 1
+            ? null
+            : FloatingActionButton(
+                heroTag: 'gisam_assistant_fab',
+                elevation: 4,
+                backgroundColor: GisamTheme.forest,
+                foregroundColor: Colors.white,
+                tooltip: 'Hablar con GISAM',
+                onPressed: _openChat,
+                child: const Icon(Icons.auto_awesome_rounded),
+              ),
         bottomNavigationBar: NavigationBar(
           height: 76,
           backgroundColor: GisamTheme.creamSurface,

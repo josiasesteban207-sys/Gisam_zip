@@ -28,11 +28,14 @@ class GisamPetSprite extends StatefulWidget {
 }
 
 class _GisamPetSpriteState extends State<GisamPetSprite>
-    with SingleTickerProviderStateMixin {
+    with SingleTickerProviderStateMixin, WidgetsBindingObserver {
   late final AnimationController _controller;
   final _random = math.Random();
   Timer? _idleTimer;
   int _frameIndex = 0;
+  bool _reduceMotion = false;
+  bool _tickerEnabled = true;
+  bool _appResumed = true;
 
   GisamPetAction get _displayAction =>
       widget.pet.supportsAnimation(widget.action)
@@ -46,8 +49,26 @@ class _GisamPetSpriteState extends State<GisamPetSprite>
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
+    final lifecycleState = WidgetsBinding.instance.lifecycleState;
+    _appResumed = lifecycleState != AppLifecycleState.paused &&
+        lifecycleState != AppLifecycleState.detached;
     _controller = AnimationController(vsync: this)..addListener(_syncFrame);
     _controller.addStatusListener(_onStatus);
+    _startAnimation();
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _reduceMotion = MediaQuery.of(context).disableAnimations;
+    _tickerEnabled = TickerMode.valuesOf(context).enabled;
+    _startAnimation();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    _appResumed = state == AppLifecycleState.resumed;
     _startAnimation();
   }
 
@@ -64,14 +85,19 @@ class _GisamPetSpriteState extends State<GisamPetSprite>
   void _startAnimation() {
     _idleTimer?.cancel();
     _frameIndex = 0;
+    if (_reduceMotion || !_tickerEnabled || !_appResumed) {
+      _controller.stop();
+      if (mounted) setState(() {});
+      return;
+    }
     final frames = _frames;
     if (frames.length < 2) {
       if (widget.pet.isVectorPet) {
-        _controller.duration = widget.action == GisamPetAction.walk
+        _controller.duration = _displayAction == GisamPetAction.walk
             ? const Duration(milliseconds: 520)
-            : const Duration(milliseconds: 1800);
-        if (widget.action == GisamPetAction.walk ||
-            widget.action == GisamPetAction.idle) {
+            : const Duration(milliseconds: 5200);
+        if (_displayAction == GisamPetAction.walk ||
+            _displayAction == GisamPetAction.idle) {
           _controller.repeat();
         } else {
           _controller.forward(from: 0);
@@ -119,6 +145,7 @@ class _GisamPetSpriteState extends State<GisamPetSprite>
 
   @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
     _idleTimer?.cancel();
     _controller
       ..removeListener(_syncFrame)
@@ -146,8 +173,9 @@ class _GisamPetSpriteState extends State<GisamPetSprite>
                   size: Size.square(widget.size),
                   painter: _GardenPetPainter(
                     petId: widget.pet.id,
-                    action: _displayAction,
-                    phase: _controller.value,
+                    action:
+                        _reduceMotion ? GisamPetAction.idle : _displayAction,
+                    phase: _reduceMotion ? 0 : _controller.value,
                   ),
                 ),
               )
@@ -187,13 +215,21 @@ class _GardenPetPainter extends CustomPainter {
     final scale = size.shortestSide / 100;
     canvas.save();
     canvas.scale(scale);
-    final bounce =
-        action == GisamPetAction.walk || action == GisamPetAction.play || action == GisamPetAction.celebrate
-            ? math.sin(phase * math.pi * 2) * 3.2
-            : math.sin(phase * math.pi * 2) * 1.2;
+    final isActiveMotion = action == GisamPetAction.walk ||
+        action == GisamPetAction.play ||
+        action == GisamPetAction.celebrate;
+    final bounce = isActiveMotion
+        ? math.sin(phase * math.pi * 2) * 3.2
+        : math.sin(phase * math.pi * 2) * .35;
+    final breathing = action == GisamPetAction.idle
+        ? math.sin(phase * math.pi * 2) * .012
+        : 0.0;
     final tilt = action == GisamPetAction.walk
         ? math.sin(phase * math.pi * 2) * .08
         : 0.0;
+    canvas.translate(50, 55);
+    canvas.scale(1, 1 + breathing);
+    canvas.translate(-50, -55);
     canvas.translate(0, -bounce);
     canvas.translate(50, 55);
     canvas.rotate(tilt);
@@ -217,6 +253,40 @@ class _GardenPetPainter extends CustomPainter {
         _paintBunny(canvas, phase);
     }
     canvas.restore();
+  }
+
+  double _blinkAmount(double phase) {
+    const blinkStart = .82;
+    const blinkEnd = .90;
+    final progress = (phase - blinkStart) / (blinkEnd - blinkStart);
+    if (progress < 0 || progress > 1) return 0;
+    return math.sin(progress * math.pi);
+  }
+
+  void _drawEye(
+    Canvas canvas,
+    Offset center,
+    double radius,
+    double blink,
+    Paint ink,
+    Paint highlight,
+  ) {
+    final eyeHeight = math.max(1.1, radius * 2 * (1 - .92 * blink));
+    canvas.drawOval(
+      Rect.fromCenter(
+        center: center,
+        width: radius * 2,
+        height: eyeHeight,
+      ),
+      ink,
+    );
+    if (blink < .55) {
+      canvas.drawCircle(
+        Offset(center.dx - radius * .3, center.dy - radius * .3),
+        radius * .34,
+        highlight,
+      );
+    }
   }
 
   void _paintBunny(Canvas canvas, double phase) {
@@ -269,10 +339,9 @@ class _GardenPetPainter extends CustomPainter {
     canvas.drawCircle(const Offset(50, 43), 25, fur);
     canvas.drawCircle(const Offset(31, 50), 5, blush);
     canvas.drawCircle(const Offset(69, 50), 5, blush);
-    canvas.drawCircle(const Offset(42, 42), 2.5, ink);
-    canvas.drawCircle(const Offset(58, 42), 2.5, ink);
-    canvas.drawCircle(const Offset(41, 41), .8, white);
-    canvas.drawCircle(const Offset(57, 41), .8, white);
+    final blink = _blinkAmount(phase);
+    _drawEye(canvas, const Offset(42, 42), 2.5, blink, ink, white);
+    _drawEye(canvas, const Offset(58, 42), 2.5, blink, ink, white);
     final nose = Path()
       ..moveTo(47, 49)
       ..quadraticBezierTo(50, 46, 53, 49)
@@ -337,8 +406,7 @@ class _GardenPetPainter extends CustomPainter {
 
     // Head, eyes and cheerful beak.
     canvas.drawCircle(const Offset(51, 37), 23, body);
-    canvas.drawCircle(const Offset(43, 35), 3, ink);
-    canvas.drawCircle(const Offset(44, 34), 1, white);
+    _drawEye(canvas, const Offset(43, 35), 3, _blinkAmount(phase), ink, white);
     final beakPath = Path()
       ..moveTo(58, 39)
       ..lineTo(72, 44)
@@ -359,12 +427,12 @@ class _GardenPetPainter extends CustomPainter {
     );
   }
 
-
   void _paintDog(Canvas canvas, double phase) {
     final fur = Paint()..color = const Color(0xFFE9B879);
     final cream = Paint()..color = const Color(0xFFFFE8C9);
     final ear = Paint()..color = const Color(0xFFB87952);
     final ink = Paint()..color = const Color(0xFF51483F);
+    final white = Paint()..color = Colors.white;
     final pink = Paint()..color = const Color(0xFFE9A9B7);
     final collar = Paint()..color = const Color(0xFFE58FA8);
     final wag = math.sin(phase * math.pi * 2) * .32;
@@ -380,14 +448,18 @@ class _GardenPetPainter extends CustomPainter {
     canvas.drawOval(const Rect.fromLTWH(62, 25, 18, 31), ear);
     canvas.drawCircle(const Offset(50, 43), 25, fur);
     canvas.drawOval(const Rect.fromLTWH(34, 46, 32, 22), cream);
-    canvas.drawCircle(const Offset(42, 40), 2.8, ink);
-    canvas.drawCircle(const Offset(58, 40), 2.8, ink);
+    final blink = _blinkAmount(phase);
+    _drawEye(canvas, const Offset(42, 40), 2.8, blink, ink, white);
+    _drawEye(canvas, const Offset(58, 40), 2.8, blink, ink, white);
     canvas.drawCircle(const Offset(50, 51), 4, ink);
     canvas.drawCircle(const Offset(34, 51), 4, pink);
     canvas.drawCircle(const Offset(66, 51), 4, pink);
-    canvas.drawRRect(RRect.fromRectAndRadius(
-      const Rect.fromLTWH(36, 66, 28, 7), const Radius.circular(4)), collar);
-    canvas.drawCircle(const Offset(50, 73), 3, Paint()..color = const Color(0xFFFFD477));
+    canvas.drawRRect(
+        RRect.fromRectAndRadius(
+            const Rect.fromLTWH(36, 66, 28, 7), const Radius.circular(4)),
+        collar);
+    canvas.drawCircle(
+        const Offset(50, 73), 3, Paint()..color = const Color(0xFFFFD477));
   }
 
   void _paintDragon(Canvas canvas, double phase) {
@@ -396,14 +468,19 @@ class _GardenPetPainter extends CustomPainter {
     final belly = Paint()..color = const Color(0xFFEAF8F6);
     final spike = Paint()..color = const Color(0xFF4E91B9);
     final ink = Paint()..color = const Color(0xFF34566A);
+    final white = Paint()..color = Colors.white;
     final wing = Paint()..color = const Color(0xFF8ED0E2).withValues(alpha: .9);
     final flap = math.sin(phase * math.pi * 2) * .10;
     final leftWing = Path()
-      ..moveTo(39, 54)..quadraticBezierTo(5, 20, 14, 67)
-      ..quadraticBezierTo(25, 75, 42, 70)..close();
+      ..moveTo(39, 54)
+      ..quadraticBezierTo(5, 20, 14, 67)
+      ..quadraticBezierTo(25, 75, 42, 70)
+      ..close();
     final rightWing = Path()
-      ..moveTo(61, 54)..quadraticBezierTo(95, 20, 86, 67)
-      ..quadraticBezierTo(75, 75, 58, 70)..close();
+      ..moveTo(61, 54)
+      ..quadraticBezierTo(95, 20, 86, 67)
+      ..quadraticBezierTo(75, 75, 58, 70)
+      ..close();
     canvas.save();
     canvas.translate(50, 55);
     canvas.rotate(-flap);
@@ -415,21 +492,33 @@ class _GardenPetPainter extends CustomPainter {
     canvas.drawOval(const Rect.fromLTWH(38, 66, 28, 15), belly);
     canvas.drawCircle(const Offset(50, 39), 23, body);
     final horns = Path()
-      ..moveTo(34, 24)..lineTo(28, 8)..lineTo(43, 20)..close()
-      ..moveTo(58, 20)..lineTo(73, 8)..lineTo(66, 27)..close();
+      ..moveTo(34, 24)
+      ..lineTo(28, 8)
+      ..lineTo(43, 20)
+      ..close()
+      ..moveTo(58, 20)
+      ..lineTo(73, 8)
+      ..lineTo(66, 27)
+      ..close();
     canvas.drawPath(horns, spike);
     for (var i = 0; i < 4; i++) {
       final x = 38.0 + i * 8;
       final p = Path()
-        ..moveTo(x, 55)..lineTo(x + 4, 45)..lineTo(x + 8, 55)..close();
+        ..moveTo(x, 55)
+        ..lineTo(x + 4, 45)
+        ..lineTo(x + 8, 55)
+        ..close();
       canvas.drawPath(p, scale);
     }
-    canvas.drawCircle(const Offset(42, 38), 2.7, ink);
-    canvas.drawCircle(const Offset(58, 38), 2.7, ink);
+    final blink = _blinkAmount(phase);
+    _drawEye(canvas, const Offset(42, 38), 2.7, blink, ink, white);
+    _drawEye(canvas, const Offset(58, 38), 2.7, blink, ink, white);
     canvas.drawOval(const Rect.fromLTWH(44, 47, 12, 7), belly);
     canvas.drawCircle(const Offset(50, 50), 2, ink);
-    canvas.drawCircle(const Offset(35, 48), 4, Paint()..color = const Color(0xFFF2B6BD));
-    canvas.drawCircle(const Offset(65, 48), 4, Paint()..color = const Color(0xFFF2B6BD));
+    canvas.drawCircle(
+        const Offset(35, 48), 4, Paint()..color = const Color(0xFFF2B6BD));
+    canvas.drawCircle(
+        const Offset(65, 48), 4, Paint()..color = const Color(0xFFF2B6BD));
     canvas.drawOval(const Rect.fromLTWH(20, 76, 17, 10), body);
     canvas.drawOval(const Rect.fromLTWH(63, 76, 17, 10), body);
   }
@@ -438,6 +527,7 @@ class _GardenPetPainter extends CustomPainter {
     final body = Paint()..color = const Color(0xFFB88BD6);
     final pink = Paint()..color = const Color(0xFFE9A9B7);
     final ink = Paint()..color = const Color(0xFF51483F);
+    final white = Paint()..color = Colors.white;
     final flower = Paint()..color = const Color(0xFFFFD477);
     final path = Path()
       ..moveTo(18, 79)
@@ -457,14 +547,21 @@ class _GardenPetPainter extends CustomPainter {
       ..strokeCap = StrokeCap.round;
     canvas.drawPath(path, bellyStroke);
     canvas.drawCircle(const Offset(56, 34), 15, body);
-    canvas.drawCircle(const Offset(50, 32), 2.1, ink);
-    canvas.drawCircle(const Offset(62, 32), 2.1, ink);
+    final blink = _blinkAmount(phase);
+    _drawEye(canvas, const Offset(50, 32), 2.1, blink, ink, white);
+    _drawEye(canvas, const Offset(62, 32), 2.1, blink, ink, white);
     canvas.drawCircle(const Offset(56, 40), 2.2, pink);
-    canvas.drawLine(const Offset(56, 42), const Offset(56, 48),
-      Paint()..color = pink.color..strokeWidth = 1.8..strokeCap = StrokeCap.round);
+    canvas.drawLine(
+        const Offset(56, 42),
+        const Offset(56, 48),
+        Paint()
+          ..color = pink.color
+          ..strokeWidth = 1.8
+          ..strokeCap = StrokeCap.round);
     for (var i = 0; i < 5; i++) {
       final a = (i * math.pi * 2 / 5) + phase * .08;
-      canvas.drawCircle(Offset(70 + math.cos(a) * 5, 17 + math.sin(a) * 5), 3.1, pink);
+      canvas.drawCircle(
+          Offset(70 + math.cos(a) * 5, 17 + math.sin(a) * 5), 3.1, pink);
     }
     canvas.drawCircle(const Offset(70, 17), 2.4, flower);
   }
