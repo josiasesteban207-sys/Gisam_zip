@@ -581,14 +581,15 @@ class _SectionHeading extends StatelessWidget {
                   letterSpacing: -.3)),
         ])),
         if (actionLabel != null)
-          TextButton(
-              onPressed: onAction,
-              style: TextButton.styleFrom(
-                  foregroundColor: const Color(0xFFD9799D),
-                  visualDensity: VisualDensity.compact),
-              child: Text(actionLabel!,
-                  style: const TextStyle(
-                      fontWeight: FontWeight.w800, fontSize: 11)))
+          GisamPressFeedback(
+              child: TextButton(
+                  onPressed: onAction,
+                  style: TextButton.styleFrom(
+                      foregroundColor: const Color(0xFFD9799D),
+                      visualDensity: VisualDensity.compact),
+                  child: Text(actionLabel!,
+                      style: const TextStyle(
+                          fontWeight: FontWeight.w800, fontSize: 11))))
         else if (trailing != null)
           trailing!,
       ]);

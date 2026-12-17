@@ -148,25 +148,28 @@ class _ProfilePageState extends State<ProfilePage> {
               ),
             ),
             const SizedBox(height: 14),
-            OutlinedButton.icon(
-              onPressed: _accountActionInProgress ? null : _accountAction,
-              icon: _accountActionInProgress
-                  ? const SizedBox(
-                      width: 18,
-                      height: 18,
-                      child: CircularProgressIndicator(strokeWidth: 2),
-                    )
-                  : Icon(account == null
-                      ? Icons.login_rounded
-                      : Icons.logout_rounded),
-              label: Text(
-                  account == null ? 'Entrar o crear cuenta' : 'Cerrar sesión'),
-              style: OutlinedButton.styleFrom(
-                minimumSize: const Size.fromHeight(52),
-                foregroundColor: const Color(0xFF315C46),
-                side: const BorderSide(color: Color(0xFF8BA88E)),
-                shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(18)),
+            GisamPressFeedback(
+              child: OutlinedButton.icon(
+                onPressed: _accountActionInProgress ? null : _accountAction,
+                icon: _accountActionInProgress
+                    ? const SizedBox(
+                        width: 18,
+                        height: 18,
+                        child: CircularProgressIndicator(strokeWidth: 2),
+                      )
+                    : Icon(account == null
+                        ? Icons.login_rounded
+                        : Icons.logout_rounded),
+                label: Text(account == null
+                    ? 'Entrar o crear cuenta'
+                    : 'Cerrar sesión'),
+                style: OutlinedButton.styleFrom(
+                  minimumSize: const Size.fromHeight(52),
+                  foregroundColor: const Color(0xFF315C46),
+                  side: const BorderSide(color: Color(0xFF8BA88E)),
+                  shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(18)),
+                ),
               ),
             ),
             const SizedBox(height: 8),
