@@ -21,9 +21,9 @@ class _SavedGratitude {
 
 class _GratitudePageState extends State<GratitudePage>
     with WidgetsBindingObserver {
-  static const _forest = Color(0xFFD9799D);
-  static const _leaf = Color(0xFFD9799D);
-  static const _cream = Color(0xFFFFF6E8);
+  static const _forest = Color(0xFF315C46);
+  static const _leaf = Color(0xFF8BA88E);
+  static const _cream = Color(0xFFFFF8F2);
 
   final _moment = TextEditingController();
   final _feeling = TextEditingController();
@@ -369,23 +369,27 @@ class _GratitudePageState extends State<GratitudePage>
     required String hint,
   }) {
     return Padding(
-      padding: const EdgeInsets.only(bottom: 10),
-      child: TextField(
-        controller: controller,
-        minLines: 2,
-        maxLines: 4,
-        maxLength: 500,
-        textCapitalization: TextCapitalization.sentences,
-        decoration: InputDecoration(
-          labelText: label,
-          hintText: hint,
-          counterText: '',
-          filled: true,
-          fillColor: Colors.white,
-          contentPadding: const EdgeInsets.all(13),
-          border: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(15),
-            borderSide: BorderSide.none,
+      padding: const EdgeInsets.only(bottom: 11),
+      child: Container(
+        padding: const EdgeInsets.fromLTRB(12, 8, 12, 2),
+        decoration: BoxDecoration(
+          color: const Color(0xFFFFFCF8),
+          borderRadius: BorderRadius.circular(18),
+          border: Border.all(color: const Color(0xFFDCE7D8)),
+        ),
+        child: TextField(
+          controller: controller,
+          minLines: 2,
+          maxLines: 4,
+          maxLength: 500,
+          textCapitalization: TextCapitalization.sentences,
+          decoration: InputDecoration(
+            labelText: label,
+            hintText: hint,
+            counterText: '',
+            filled: false,
+            contentPadding: const EdgeInsets.fromLTRB(2, 9, 2, 10),
+            border: InputBorder.none,
           ),
         ),
       ),
@@ -595,31 +599,60 @@ class _GratitudePageState extends State<GratitudePage>
                       padding: const EdgeInsets.all(18),
                       decoration: BoxDecoration(
                         gradient: const LinearGradient(
-                          colors: [Color(0xFFD9799D), Color(0xFFE9A9B7)],
+                          begin: Alignment.topLeft,
+                          end: Alignment.bottomRight,
+                          colors: [Color(0xFF315C46), Color(0xFF477A62)],
                         ),
                         borderRadius: BorderRadius.circular(23),
                       ),
-                      child: const Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
+                      child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.center,
                         children: [
-                          Text('CULTIVA LO BUENO',
-                              style: TextStyle(
-                                  color: Colors.white70,
-                                  fontSize: 10,
-                                  fontWeight: FontWeight.w900,
-                                  letterSpacing: 1.1)),
-                          SizedBox(height: 8),
-                          Text(
-                              'Un día, tres reflexiones y motivos para agradecer.',
-                              style: TextStyle(
-                                  color: Colors.white,
-                                  fontSize: 20,
-                                  fontWeight: FontWeight.w900)),
-                          SizedBox(height: 6),
-                          Text(
-                              'Tus respuestas se cifran antes de sincronizarse.',
-                              style: TextStyle(
-                                  color: Colors.white70, fontSize: 11)),
+                          const Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text('CULTIVA LO BUENO',
+                                    style: TextStyle(
+                                        color: Color(0xFFDCE8D8),
+                                        fontSize: 10,
+                                        fontWeight: FontWeight.w900,
+                                        letterSpacing: 1.1)),
+                                SizedBox(height: 8),
+                                Text(
+                                    'Un día, tres reflexiones y motivos para agradecer.',
+                                    style: TextStyle(
+                                        color: Colors.white,
+                                        fontSize: 20,
+                                        fontWeight: FontWeight.w900)),
+                                SizedBox(height: 6),
+                                Text(
+                                    'Tus respuestas se cifran antes de sincronizarse.',
+                                    style: TextStyle(
+                                        color: Color(0xFFE7EEE3), fontSize: 11)),
+                              ],
+                            ),
+                          ),
+                          const SizedBox(width: 10),
+                          Container(
+                            width: 66,
+                            height: 76,
+                            decoration: BoxDecoration(
+                              color: Color(0x33FFFFFF),
+                              borderRadius: BorderRadius.all(Radius.circular(22)),
+                              border: Border.all(color: Color(0x55FFFFFF)),
+                            ),
+                            child: const Column(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                Icon(Icons.wb_sunny_rounded,
+                                    color: Color(0xFFF2D99A), size: 19),
+                                SizedBox(height: 2),
+                                Icon(Icons.spa_rounded,
+                                    color: Color(0xFFE1EBD8), size: 34),
+                              ],
+                            ),
+                          ),
                         ],
                       ),
                     ),
