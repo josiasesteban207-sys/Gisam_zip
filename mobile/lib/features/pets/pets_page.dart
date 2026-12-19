@@ -180,7 +180,7 @@ class _PetsPageState extends State<PetsPage> {
                     gradient: const LinearGradient(
                       begin: Alignment.topLeft,
                       end: Alignment.bottomRight,
-                      colors: [Color(0xFFEAF1E5), Color(0xFFFFF0F3)],
+                      colors: [Color(0xFFEAF1E5), Color(0xFFF7F5EC)],
                     ),
                     borderRadius: BorderRadius.circular(30),
                     border: Border.all(color: const Color(0xFFDCE8D8)),
@@ -192,7 +192,7 @@ class _PetsPageState extends State<PetsPage> {
                           const Expanded(
                             child: Text('Tu compañero actual',
                                 style: TextStyle(
-                                    color: Color(0xFFD9799D),
+                                    color: Color(0xFF315C46),
                                     fontWeight: FontWeight.w800,
                                     fontSize: 17)),
                           ),
@@ -330,7 +330,7 @@ class _PetsPageState extends State<PetsPage> {
                               _busy || selected ? null : () => _adopt(pet),
                           style: FilledButton.styleFrom(
                             backgroundColor: const Color(0xFFDCE9D8),
-                            foregroundColor: const Color(0xFFD9799D),
+                            foregroundColor: const Color(0xFF315C46),
                             padding: const EdgeInsets.symmetric(horizontal: 12),
                           ),
                           child: Text(selected
@@ -387,7 +387,7 @@ class _PetNeedBar extends StatelessWidget {
                     value: value / 100,
                     minHeight: 8,
                     backgroundColor: const Color(0xFFE9E0D1),
-                    color: const Color(0xFFE9A9B7)))),
+                    color: const Color(0xFF8BA88E)))),
         const SizedBox(width: 8),
         Text('$value%',
             style: const TextStyle(
