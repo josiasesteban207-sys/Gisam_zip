@@ -363,6 +363,146 @@ class _GratitudePageState extends State<GratitudePage>
         ),
       );
 
+  Widget _emotionTrafficLight() {
+    final options = [
+      {
+        'color': const Color(0xFFD95B5B),
+        'soft': const Color(0xFFFFE8E5),
+        'label': 'Rojo',
+        'mood': '😭',
+        'title': 'Necesito detenerme',
+        'description': 'Me siento muy mal o sobrepasado. Puedo hacer una pausa y buscar compañía de confianza.',
+        'action': 'Respira con calma y cuéntale a alguien de confianza cómo te encuentras.',
+      },
+      {
+        'color': const Color(0xFFE5AE45),
+        'soft': const Color(0xFFFFF3D8),
+        'label': 'Amarillo',
+        'mood': '😢',
+        'title': 'Necesito revisar cómo estoy',
+        'description': 'Me siento inquieto, confundido o con emociones mezcladas.',
+        'action': 'Identifica qué necesitas y elige algo tranquilo que te ayude.',
+      },
+      {
+        'color': const Color(0xFF5A9B69),
+        'soft': const Color(0xFFE7F3E7),
+        'label': 'Verde',
+        'mood': '😊',
+        'title': 'Me siento bien',
+        'description': 'Me siento tranquilo o con energía para continuar.',
+        'action': 'Disfruta el momento y comparte esa alegría si te apetece.',
+      },
+    ];
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        _sectionTitle(
+          'Semáforo emocional',
+          'No hay emociones incorrectas. Identifica cómo estás ahora.',
+        ),
+        Container(
+          padding: const EdgeInsets.all(12),
+          decoration: BoxDecoration(
+            color: const Color(0xFFFFFCF8),
+            borderRadius: BorderRadius.circular(20),
+            border: Border.all(color: const Color(0xFFDCE7D8)),
+          ),
+          child: Column(
+            children: [
+              for (final option in options)
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 8),
+                  child: Material(
+                    color: option['soft'] as Color,
+                    borderRadius: BorderRadius.circular(15),
+                    child: InkWell(
+                      borderRadius: BorderRadius.circular(15),
+                      onTap: () => setState(
+                        () => _mood = option['mood'] as String,
+                      ),
+                      child: Padding(
+                        padding: const EdgeInsets.all(11),
+                        child: Row(
+                          crossAxisAlignment: CrossAxisAlignment.center,
+                          children: [
+                            Container(
+                              width: 13,
+                              height: 42,
+                              decoration: BoxDecoration(
+                                color: option['color'] as Color,
+                                borderRadius: BorderRadius.circular(10),
+                              ),
+                            ),
+                            const SizedBox(width: 11),
+                            Expanded(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    option['label'] as String,
+                                    style: TextStyle(
+                                      color: option['color'] as Color,
+                                      fontWeight: FontWeight.w900,
+                                      fontSize: 12,
+                                    ),
+                                  ),
+                                  const SizedBox(height: 2),
+                                  Text(
+                                    option['title'] as String,
+                                    style: const TextStyle(
+                                      color: _forest,
+                                      fontWeight: FontWeight.w800,
+                                      fontSize: 13,
+                                    ),
+                                  ),
+                                  const SizedBox(height: 3),
+                                  Text(
+                                    option['description'] as String,
+                                    style: const TextStyle(
+                                      color: Color(0xFF6F746B),
+                                      fontSize: 11,
+                                      height: 1.3,
+                                    ),
+                                  ),
+                                  const SizedBox(height: 4),
+                                  Text(
+                                    option['action'] as String,
+                                    style: const TextStyle(
+                                      color: _forest,
+                                      fontSize: 11,
+                                      height: 1.3,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                            const SizedBox(width: 8),
+                            if (_mood == option['mood'])
+                              Icon(Icons.check_circle_rounded,
+                                  color: option['color'] as Color, size: 20)
+                            else
+                              Icon(Icons.circle_outlined,
+                                  color: option['color'] as Color, size: 20),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              const SizedBox(height: 2),
+              const Text(
+                'Tu estado puede cambiar. Puedes volver a elegir cuando quieras.',
+                textAlign: TextAlign.center,
+                style: TextStyle(color: Color(0xFF827A68), fontSize: 10),
+              ),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+
   Widget _reflectionField({
     required TextEditingController controller,
     required String label,
@@ -677,16 +817,7 @@ class _GratitudePageState extends State<GratitudePage>
                         ),
                       ],
                     ),
-                    _sectionTitle('¿Cómo te sentiste hoy?',
-                        'Elige el estado que mejor represente tu día.'),
-                    Wrap(
-                      spacing: 8,
-                      children: [
-                        _moodChip('😊', 'Feliz'),
-                        _moodChip('😢', 'Triste'),
-                        _moodChip('😭', 'Muy triste'),
-                      ],
-                    ),
+                    _emotionTrafficLight(),
                     const SizedBox(height: 14),
                     _reflectionField(
                       controller: _moment,
