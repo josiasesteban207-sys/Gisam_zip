@@ -7,6 +7,7 @@ import '../../core/services/gisam_economy.dart';
 import '../pets/pets_page.dart';
 import '../missions/missions_page.dart';
 import 'spirit_tree.dart';
+import '../inbox/inbox_page.dart';
 
 class HomePage extends StatefulWidget {
   final GisamController controller;
@@ -84,6 +85,42 @@ class _HomePageState extends State<HomePage> {
                 xpRequired: progress.xpRequired,
                 coins: widget.economy.coins,
                 onMenu: () => Scaffold.of(context).openDrawer()),
+            const SizedBox(height: 12),
+            Material(
+              color: const Color(0xFFEAF1E8),
+              borderRadius: BorderRadius.circular(19),
+              child: InkWell(
+                borderRadius: BorderRadius.circular(19),
+                onTap: () => Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (_) => const InboxPage()),
+                ),
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 13),
+                  child: Row(children: [
+                    Container(
+                      width: 42,
+                      height: 42,
+                      decoration: BoxDecoration(
+                        color: Colors.white.withValues(alpha: .8),
+                        borderRadius: BorderRadius.circular(14),
+                      ),
+                      child: const Icon(Icons.inbox_rounded, color: Color(0xFF315C46)),
+                    ),
+                    const SizedBox(width: 12),
+                    const Expanded(child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text('Tu bandeja de mensajes', style: TextStyle(color: Color(0xFF315C46), fontWeight: FontWeight.w900, fontSize: 14)),
+                        SizedBox(height: 3),
+                        Text('Solicitudes de amistad y recordatorios para ti', style: TextStyle(color: Color(0xFF788B78), fontSize: 11)),
+                      ],
+                    )),
+                    const Icon(Icons.chevron_right_rounded, color: Color(0xFF315C46)),
+                  ]),
+                ),
+              ),
+            ),
             const SizedBox(height: 23),
             const _SectionHeading(
                 eyebrow: 'TU ESPACIO PERSONAL',
