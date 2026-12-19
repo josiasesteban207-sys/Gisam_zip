@@ -40,6 +40,11 @@ class _ChatbotPageState extends State<ChatbotPage> {
   void initState() {
     super.initState();
     _activeUserId = widget.controller.userId;
+    // Restore the latest server-side conversation after the authenticated
+    // account is available. The API scopes this list to the bearer-token owner.
+    if (!_requiresAccount) {
+      Future<void>.microtask(_restoreLatestConversation);
+    }
   }
 
   @override
@@ -62,6 +67,9 @@ class _ChatbotPageState extends State<ChatbotPage> {
     _cameraLoading = false;
     _cameraEmotion = null;
     _cameraConfidence = 0.0;
+    if (!_requiresAccount) {
+      Future<void>.microtask(_restoreLatestConversation);
+    }
   }
 
   bool get _requiresAccount => widget.controller.userId == 'usuario_demo';
@@ -347,6 +355,36 @@ class _ChatbotPageState extends State<ChatbotPage> {
       }
     } finally {
       if (mounted) setState(() => _historyLoading = false);
+    }
+  }
+
+  Future<void> _restoreLatestConversation() async {
+    if (!mounted ||
+        _requiresAccount ||
+        _historyLoading ||
+        _conversationId != null ||
+        _messages.isNotEmpty) {
+      return;
+    }
+
+    final generation = _accountGeneration;
+    try {
+      final items = await widget.controller.api.getChatConversations();
+      if (!mounted || generation != _accountGeneration) return;
+      if (items.isEmpty) return;
+
+      // The API orders conversations by updated_at descending.
+      final latestId = items.first['id']?.toString();
+      if (latestId == null || latestId.isEmpty) return;
+      await _restoreConversation(latestId);
+    } catch (error) {
+      if (mounted && generation == _accountGeneration) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text('No se pudo restaurar la conversación anterior. Puedes abrir el historial para reintentarlo.'),
+          ),
+        );
+      }
     }
   }
 
