@@ -4,6 +4,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 
 import 'services/gisam_economy.dart';
+import 'gisam_pet_sheet_sprite.dart';
 
 /// Plays one small, cached frame sequence for the currently visible pet.
 /// AnimationController respects Flutter's TickerMode when a route is covered.
@@ -156,6 +157,17 @@ class _GisamPetSpriteState extends State<GisamPetSprite>
 
   @override
   Widget build(BuildContext context) {
+    const sheetPets = {'dragon', 'snake', 'cat', 'dog', 'bird', 'penguin'};
+    if (sheetPets.contains(widget.pet.id)) {
+      return GisamPetSheetSprite(
+        pet: widget.pet,
+        size: widget.size,
+        action: _displayAction,
+        actionRevision: widget.actionRevision,
+        onTap: widget.onTap,
+      );
+    }
+
     final frames = _frames;
     final asset = frames.isEmpty
         ? widget.pet.sprite
