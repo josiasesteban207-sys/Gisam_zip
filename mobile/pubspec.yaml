@@ -48,3 +48,7 @@ flutter:
     - assets/themes/pets/mascotas/Gato/Caminata/
     - assets/themes/pets/mascotas/Gato/comer/
     - assets/themes/pets/mascotas/Gato/baño/
+    - assets/themes/pets/official/sprites/
+    - assets/themes/pets/official/reference/
+    - assets/themes/wellbeing/official/
+    - assets/themes/bonsai/official/
