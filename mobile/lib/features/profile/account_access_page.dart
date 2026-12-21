@@ -100,6 +100,41 @@ class _AccountAccessPageState extends State<AccountAccessPage> {
     }
   }
 
+  Future<void> _sendPasswordReset() async {
+    if (_isLoading) return;
+    final email = _emailController.text.trim();
+    if (!RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$').hasMatch(email)) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Ingresa un correo válido primero.')),
+      );
+      return;
+    }
+
+    setState(() => _isLoading = true);
+    try {
+      await widget.accounts.sendPasswordResetEmail(email);
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text(
+              'Si existe una cuenta con ese correo, recibirás un enlace para restablecer la contraseña.',
+            ),
+          ),
+        );
+      }
+    } catch (_) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text('No se pudo enviar el enlace. Inténtalo de nuevo.'),
+          ),
+        );
+      }
+    } finally {
+      if (mounted) setState(() => _isLoading = false);
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
@@ -333,6 +368,15 @@ class _AccountAccessPageState extends State<AccountAccessPage> {
                                       : null;
                                 },
                               ),
+                              if (!_isRegistering)
+                                Align(
+                                  alignment: Alignment.centerRight,
+                                  child: TextButton(
+                                    onPressed:
+                                        _isLoading ? null : _sendPasswordReset,
+                                    child: const Text('¿Olvidaste tu contraseña?'),
+                                  ),
+                                ),
                               const SizedBox(height: 24),
                               SizedBox(
                                 height: 54,
