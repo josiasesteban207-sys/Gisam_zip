@@ -43,6 +43,8 @@ flutter:
     - assets/themes/perfil/
     - assets/themes/tienda/
     - assets/themes/pets/Pets.png
+    - assets/themes/pets/mascotas_animaciones_a.webp
+    - assets/themes/pets/mascotas_animaciones_b.webp
     - assets/themes/pets/fondos_paisaje/
     - assets/themes/pets/mascotas/Gato/idle/
     - assets/themes/pets/mascotas/Gato/Caminata/
