@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../core/gisam_pet_sprite.dart';
+import '../../core/gisam_sakura_rive.dart';
 import '../../core/theme.dart';
 import '../../core/services/gisam_economy.dart';
 
@@ -208,14 +209,25 @@ class _PetsPageState extends State<PetsPage> {
                           borderRadius: BorderRadius.circular(28),
                         ),
                         alignment: Alignment.center,
-                        child: GisamPetSprite(
-                          pet: activePet,
-                          size: 190,
-                          action: widget.economy.petAction,
-                          actionRevision: widget.economy.petActionRevision,
-                          onTap: () =>
-                              widget.economy.showPetAction(GisamPetAction.play),
-                        ),
+                        child: activePet.id == 'snake'
+                            ? GisamSakuraRive(
+                                pet: activePet,
+                                size: 190,
+                                action: widget.economy.petAction,
+                                actionRevision:
+                                    widget.economy.petActionRevision,
+                                onTap: () => widget.economy
+                                    .showPetAction(GisamPetAction.play),
+                              )
+                            : GisamPetSprite(
+                                pet: activePet,
+                                size: 190,
+                                action: widget.economy.petAction,
+                                actionRevision:
+                                    widget.economy.petActionRevision,
+                                onTap: () => widget.economy
+                                    .showPetAction(GisamPetAction.play),
+                              ),
                       ),
                       const SizedBox(height: 12),
                       Text(activePet.name,
