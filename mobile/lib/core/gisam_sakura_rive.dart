@@ -60,8 +60,7 @@ class _GisamSakuraRiveState extends State<GisamSakuraRive> {
             builder: (context, state) => switch (state) {
               rive.RiveLoading() => _fallback(),
               rive.RiveFailed() => _fallback(),
-              rive.RiveLoaded() => widget.action == GisamPetAction.sleep &&
-                      MediaQuery.of(context).disableAnimations
+              rive.RiveLoaded() => MediaQuery.of(context).disableAnimations
                   ? _fallback()
                   : rive.RiveWidget(
                       controller: state.controller,
