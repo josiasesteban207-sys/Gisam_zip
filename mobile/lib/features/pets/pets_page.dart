@@ -290,11 +290,11 @@ class _PetsPageState extends State<PetsPage> {
                   final owned = widget.economy.ownedPets.contains(pet.id);
                   final selected = widget.economy.activePet == pet.id;
                   return Container(
-                    margin: const EdgeInsets.only(bottom: 11),
-                    padding: const EdgeInsets.all(12),
+                    margin: const EdgeInsets.only(bottom: 12),
+                    padding: const EdgeInsets.all(14),
                     decoration: BoxDecoration(
                       color: const Color(0xFFFFFCF8),
-                      borderRadius: BorderRadius.circular(23),
+                      borderRadius: BorderRadius.circular(25),
                       border: Border.all(
                           color: selected
                               ? const Color(0xFFE9A9B7)
@@ -303,14 +303,19 @@ class _PetsPageState extends State<PetsPage> {
                     ),
                     child: Row(
                       children: [
-                        Container(
-                          width: 70,
-                          height: 70,
-                          decoration: BoxDecoration(
-                            color: const Color(0xFFF0F5ED),
-                            borderRadius: BorderRadius.circular(19),
+                        Semantics(
+                          image: true,
+                          label: 'Ilustración de ${pet.name}',
+                          child: Container(
+                            width: 78,
+                            height: 78,
+                            decoration: BoxDecoration(
+                              color: const Color(0xFFF0F5ED),
+                              borderRadius: BorderRadius.circular(21),
+                            ),
+                            alignment: Alignment.center,
+                            child: GisamPetSprite(pet: pet, size: 74),
                           ),
-                          child: GisamPetSprite(pet: pet, size: 66),
                         ),
                         const SizedBox(width: 13),
                         Expanded(
@@ -343,7 +348,11 @@ class _PetsPageState extends State<PetsPage> {
                           style: FilledButton.styleFrom(
                             backgroundColor: const Color(0xFFDCE9D8),
                             foregroundColor: const Color(0xFFD9799D),
-                            padding: const EdgeInsets.symmetric(horizontal: 12),
+                            minimumSize: const Size(78, 50),
+                            padding: const EdgeInsets.symmetric(horizontal: 14),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(18),
+                            ),
                           ),
                           child: Text(selected
                               ? 'Activa'
