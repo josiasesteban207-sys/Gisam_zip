@@ -79,8 +79,13 @@ class GisamAccountService {
           : defaultTargetPlatform == TargetPlatform.iOS
               ? (_googleIosClientId.isEmpty ? null : _googleIosClientId)
               : null,
-      serverClientId:
-          _googleServerClientId.isEmpty ? null : _googleServerClientId,
+      // On Android, let google_sign_in_android read default_web_client_id
+      // generated from google-services.json. The old hard-coded ID no longer
+      // matches that Firebase configuration.
+      serverClientId: defaultTargetPlatform == TargetPlatform.android ||
+              _googleServerClientId.isEmpty
+          ? null
+          : _googleServerClientId,
     );
   }
 
@@ -178,19 +183,12 @@ class GisamAccountService {
       return _currentAccount = GisamAccount.fromJson(user);
     } on ApiException catch (error) {
       // A definitive conflict means this newly-created Firebase identity
-      // cannot be linked to the legacy GISAM account with these credentials.
-      // Remove only the identity created by this registration attempt. Keep
-      // identities that predated this attempt so transient retries remain safe.
+      // cannot yet be linked to the legacy GISAM account. Keep the Firebase
+      // identity so a retry can reconcile it; never delete an account to
+      // resolve a cross-service conflict.
       if (createdDuringRegistration && error.statusCode == 409) {
-        try {
-          await firebaseUser.delete();
-        } catch (_) {
-          // Preserve the original API error; the account can be inspected
-          // and reconciled manually if Firebase requires a fresh sign-in.
-        } finally {
-          await _firebaseAuth.signOut();
-          await _api.clearSession();
-        }
+        await _firebaseAuth.signOut();
+        await _api.clearSession();
       }
       rethrow;
     }
@@ -257,11 +255,13 @@ class GisamAccountService {
       );
       return _currentAccount = GisamAccount.fromJson(user);
     } on ApiException catch (error) {
-      // If a legacy account could not be linked, remove only the Firebase
-      // identity created by this migration attempt so the user can retry.
+      // Preserve any Firebase identity created during migration so the user
+      // can retry or reconcile it without losing the identity.
       if (createdDuringMigration && error.statusCode == 409) {
-        await firebaseUser.delete();
+        // Preserve Firebase identities even when profile reconciliation
+        // needs intervention; deleting here could strand the user's account.
         await _firebaseAuth.signOut();
+        await _api.clearSession();
       }
       rethrow;
     }
@@ -311,6 +311,14 @@ class GisamAccountService {
       displayName: firebaseUser.displayName ?? googleDisplayName,
     );
     return _currentAccount = GisamAccount.fromJson(user);
+  }
+
+  Future<void> sendPasswordResetEmail(String email) async {
+    final normalizedEmail = email.trim();
+    if (normalizedEmail.isEmpty) {
+      throw ArgumentError('Ingresa tu correo electrónico.');
+    }
+    await _firebaseAuth.sendPasswordResetEmail(email: normalizedEmail);
   }
 
   Future<void> signOut() async {

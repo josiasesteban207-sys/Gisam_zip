@@ -1,8 +1,12 @@
+import 'dart:async';
+
+import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'core/gisam_controller.dart';
 import 'core/services/gisam_account_service.dart';
 import 'core/services/gisam_economy.dart';
+import 'core/services/gisam_messaging_service.dart';
 import 'core/theme.dart';
 import 'features/navigation/gisam_shell.dart';
 import 'features/profile/account_access_page.dart';
@@ -22,12 +26,55 @@ class _GisamAppState extends State<GisamApp> {
   ThemeMode _themeMode = ThemeMode.light;
   GisamAccount? _account;
   String? _accountError;
+  StreamSubscription<RemoteMessage>? _foregroundMessageSubscription;
 
   @override
   void initState() {
     super.initState();
+    _foregroundMessageSubscription =
+        GisamMessagingService.instance.foregroundMessages.listen(
+      _showForegroundMessage,
+    );
     _loadThemeMode();
     _initialize();
+  }
+
+  void _showForegroundMessage(RemoteMessage message) {
+    final context = navigatorKey.currentContext;
+    if (context == null) return;
+
+    final notification = message.notification;
+    final title = notification?.title ??
+        (message.data['title'] is String
+            ? message.data['title'] as String
+            : 'GISAM');
+    final body = notification?.body ??
+        (message.data['body'] is String
+            ? message.data['body'] as String
+            : '');
+
+    if (body.isEmpty && notification?.title == null) return;
+
+    ScaffoldMessenger.maybeOf(context)?.showSnackBar(
+      SnackBar(
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(title, style: const TextStyle(fontWeight: FontWeight.w600)),
+            if (body.isNotEmpty) Text(body),
+          ],
+        ),
+        behavior: SnackBarBehavior.floating,
+        duration: const Duration(seconds: 5),
+      ),
+    );
+  }
+
+  @override
+  void dispose() {
+    _foregroundMessageSubscription?.cancel();
+    super.dispose();
   }
 
   Future<void> _initialize() async {
