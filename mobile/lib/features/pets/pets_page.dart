@@ -84,11 +84,12 @@ class _PetsPageState extends State<PetsPage> {
           );
           final hasActivePet = widget.economy.activePet != null;
           return Scaffold(
+            backgroundColor: const Color(0xFFFFF8F2),
             body: SafeArea(
               top: false,
               bottom: false,
               child: ListView(
-              padding: const EdgeInsets.fromLTRB(18, 8, 18, 30),
+              padding: const EdgeInsets.fromLTRB(18, 12, 18, 32),
               children: [
                 Container(
                   padding: const EdgeInsets.all(19),
@@ -98,6 +99,13 @@ class _PetsPageState extends State<PetsPage> {
                         end: Alignment.bottomRight,
                         colors: [GisamTheme.forest, GisamTheme.sage]),
                     borderRadius: BorderRadius.circular(28),
+                    boxShadow: [
+                      BoxShadow(
+                        color: const Color(0xFF244635).withValues(alpha: .12),
+                        blurRadius: 22,
+                        offset: const Offset(0, 9),
+                      ),
+                    ],
                   ),
                   child: Row(
                     children: [
@@ -119,8 +127,19 @@ class _PetsPageState extends State<PetsPage> {
                         ),
                       ),
                       const SizedBox(width: 8),
-                      const Icon(Icons.pets_rounded,
-                          size: 42, color: Color(0xFFDCEBDD)),
+                      Container(
+                        width: 58,
+                        height: 58,
+                        decoration: BoxDecoration(
+                          color: Colors.white.withValues(alpha: .16),
+                          borderRadius: BorderRadius.circular(20),
+                          border: Border.all(
+                            color: Colors.white.withValues(alpha: .22),
+                          ),
+                        ),
+                        child: const Icon(Icons.pets_rounded,
+                            size: 31, color: Color(0xFFEAF1E5)),
+                      ),
                     ],
                   ),
                 ),
@@ -130,7 +149,14 @@ class _PetsPageState extends State<PetsPage> {
                   decoration: BoxDecoration(
                       color: const Color(0xFFFFFCF8),
                       borderRadius: BorderRadius.circular(22),
-                      border: Border.all(color: const Color(0xFFE3EAE0))),
+                      border: Border.all(color: const Color(0xFFE3EAE0)),
+                      boxShadow: [
+                        BoxShadow(
+                          color: const Color(0xFF315C46).withValues(alpha: .045),
+                          blurRadius: 16,
+                          offset: const Offset(0, 5),
+                        ),
+                      ]),
                   child: Row(children: [
                     const Icon(Icons.local_florist_rounded,
                         color: Color(0xFF56805E), size: 30),
@@ -205,8 +231,11 @@ class _PetsPageState extends State<PetsPage> {
                         width: 224,
                         height: 210,
                         decoration: BoxDecoration(
-                          color: Colors.white.withValues(alpha: .72),
+                          color: Colors.white.withValues(alpha: .82),
                           borderRadius: BorderRadius.circular(28),
+                          border: Border.all(
+                            color: Colors.white.withValues(alpha: .9),
+                          ),
                         ),
                         alignment: Alignment.center,
                         child: activePet.id == 'snake'
@@ -280,12 +309,45 @@ class _PetsPageState extends State<PetsPage> {
                   ),
                 ),
                 const SizedBox(height: 22),
-                const Text('Conoce a tus amigos',
-                    style: TextStyle(
-                        color: Color(0xFF315C46),
-                        fontSize: 21,
-                        fontWeight: FontWeight.w900)),
-                const SizedBox(height: 11),
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.end,
+                  children: [
+                    const Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text('Conoce a tus amigos',
+                              style: TextStyle(
+                                  color: Color(0xFF315C46),
+                                  fontSize: 21,
+                                  fontWeight: FontWeight.w900,
+                                  letterSpacing: -.35)),
+                          SizedBox(height: 3),
+                          Text('Cada compañero tiene su propia personalidad.',
+                              style: TextStyle(
+                                  color: Color(0xFF897D75), fontSize: 12)),
+                        ],
+                      ),
+                    ),
+                    Container(
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 10, vertical: 6),
+                      decoration: BoxDecoration(
+                        color: const Color(0xFFEAF1E5),
+                        borderRadius: BorderRadius.circular(20),
+                      ),
+                      child: Text(
+                        '${widget.economy.ownedPets.length} / ${GisamEconomy.pets.length}',
+                        style: const TextStyle(
+                          color: Color(0xFF315C46),
+                          fontSize: 11,
+                          fontWeight: FontWeight.w900,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 13),
                 ...GisamEconomy.pets.map((pet) {
                   final owned = widget.economy.ownedPets.contains(pet.id);
                   final selected = widget.economy.activePet == pet.id;
@@ -299,7 +361,15 @@ class _PetsPageState extends State<PetsPage> {
                           color: selected
                               ? const Color(0xFFE9A9B7)
                               : const Color(0xFFE3EAE0),
-                          width: selected ? 2 : 1),
+                          width: selected ? 1.8 : 1),
+                      ),
+                      boxShadow: [
+                        BoxShadow(
+                          color: const Color(0xFF315C46).withValues(alpha: .045),
+                          blurRadius: 13,
+                          offset: const Offset(0, 4),
+                        ),
+                      ],
                     ),
                     child: Row(
                       children: [
@@ -310,7 +380,14 @@ class _PetsPageState extends State<PetsPage> {
                             width: 78,
                             height: 78,
                             decoration: BoxDecoration(
-                              color: const Color(0xFFF0F5ED),
+                              gradient: const LinearGradient(
+                                begin: Alignment.topLeft,
+                                end: Alignment.bottomRight,
+                                colors: [
+                                  Color(0xFFF0F5ED),
+                                  Color(0xFFE8F0E5),
+                                ],
+                              ),
                               borderRadius: BorderRadius.circular(21),
                             ),
                             alignment: Alignment.center,
@@ -346,8 +423,10 @@ class _PetsPageState extends State<PetsPage> {
                           onPressed:
                               _busy || selected ? null : () => _adopt(pet),
                           style: FilledButton.styleFrom(
-                            backgroundColor: const Color(0xFFDCE9D8),
-                            foregroundColor: const Color(0xFFD9799D),
+                            backgroundColor: selected
+                                ? const Color(0xFFF7E8EC)
+                                : const Color(0xFFDCE9D8),
+                            foregroundColor: const Color(0xFFB96583),
                             minimumSize: const Size(78, 50),
                             padding: const EdgeInsets.symmetric(horizontal: 14),
                             shape: RoundedRectangleBorder(
